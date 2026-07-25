@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" data-screen-link="home">Game Center</a>
+    <nav aria-label="Games">
+      <a href="#coin-pong" data-screen-link="coin-pong">Coin Pong</a>
+      <a href="#tag" data-screen-link="tag">Tag</a>
+      <a href="#dinosaur-jump" data-screen-link="dinosaur-jump">Dinosaur Jump</a>
+      <a href="#snake" data-screen-link="snake">Snake</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="screen home-screen active" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">Your arcade</p>
+        <h1 id="home-title">Game Center</h1>
+        <p class="intro">A personal arcade with fast games, clear goals, and a scoreboard for each challenge.</p>
+        <div class="quick-stats" aria-label="Game center summary">
+          <span><strong>4</strong> games</span>
+          <span><strong>0</strong> installs</span>
+          <span><strong>100%</strong> browser play</span>
+        </div>
+      </div>
+
+      <div class="game-grid" aria-label="Available games">
+        <article class="game-card coin">
+          <div class="game-art" aria-hidden="true">
+            <span class="coin-dot"></span>
+            <span class="paddle left"></span>
+            <span class="paddle right"></span>
+          </div>
+          <h2>Coin Pong</h2>
+          <p>Keep the coin bouncing. Reach 15 points before missing 2 times.</p>
+          <ul class="details-list">
+            <li>Move the blue paddle with your mouse.</li>
+            <li>The coin gets faster and leaves a trail.</li>
+            <li>Win condition: 15 successful hits.</li>
+          </ul>
+          <button type="button" data-screen-link="coin-pong">Play</button>
+        </article>
+
+        <article class="game-card tag-card">
+          <div class="game-art tag-art" aria-hidden="true">
+            <span class="runner"></span>
+            <span class="chaser"></span>
+            <span class="safe-zone"></span>
+          </div>
+          <h2>Tag</h2>
+          <p>Catch the real target 12 times before the timer runs out.</p>
+          <ul class="details-list">
+            <li>Click the red target after pressing start.</li>
+            <li>Decoys appear as the game gets harder.</li>
+            <li>Win condition: 12 tags in 25 seconds.</li>
+          </ul>
+          <button type="button" data-screen-link="tag">Play</button>
+        </article>
+
+        <article class="game-card dino-card">
+          <div class="game-art dino-art" aria-hidden="true">
+            <span class="dino-shape"></span>
+            <span class="cactus-shape"></span>
+            <span class="sun"></span>
+          </div>
+          <h2>Dinosaur Jump</h2>
+          <p>Jump over ground hazards and duck under flying hazards.</p>
+          <ul class="details-list">
+            <li>Press Space or the Jump button to leap.</li>
+            <li>Later obstacles arrive faster.</li>
+            <li>Win condition: clear 25 hazards.</li>
+          </ul>
+          <button type="button" data-screen-link="dinosaur-jump">Play</button>
+        </article>
+
+        <article class="game-card snake-card">
+          <div class="game-art snake-art" aria-hidden="true">
+            <span class="snake-body one"></span>
+            <span class="snake-body two"></span>
+            <span class="snake-body three"></span>
+            <span class="snake-food"></span>
+          </div>
+          <h2>Snake</h2>
+          <p>Eat apples, grow longer, and avoid crashing into walls or yourself.</p>
+          <ul class="details-list">
+            <li>Use arrow keys or WASD to steer.</li>
+            <li>Every apple makes the snake faster.</li>
+            <li>Win condition: eat 20 apples.</li>
+          </ul>
+          <button type="button" data-screen-link="snake">Play</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="coin-pong" class="screen game-screen" aria-labelledby="pong-title">
+      <div class="game-header">
+        <div>
+          <p class="eyebrow">Bounce game</p>
+          <h1 id="pong-title">Coin Pong</h1>
+        </div>
+        <button type="button" class="ghost" data-screen-link="home">Home</button>
+      </div>
+      <div class="hud">
+        <span>Score <strong id="pong-score">0</strong>/15</span>
+        <span>Misses <strong id="pong-misses">0</strong>/2</span>
+        <span id="pong-state">Ready</span>
+      </div>
+      <div class="rule-panel">
+        <strong>How to win:</strong> move your paddle to bounce the gold coin 15 times. If it gets past you 2 times, the match is over.
+      </div>
+      <canvas id="pong-canvas" width="760" height="420" aria-label="Coin Pong play area"></canvas>
+      <div class="controls">
+        <button type="button" id="pong-start">Start</button>
+        <button type="button" id="pong-reset">Reset</button>
+      </div>
+    </section>
+
+    <section id="tag" class="screen game-screen" aria-labelledby="tag-title">
+      <div class="game-header">
+        <div>
+          <p class="eyebrow">Click chase</p>
+          <h1 id="tag-title">Tag</h1>
+        </div>
+        <button type="button" class="ghost" data-screen-link="home">Home</button>
+      </div>
+      <div class="hud">
+        <span>Tags <strong id="tag-score">0</strong>/12</span>
+        <span>Time <strong id="tag-time">25</strong>s</span>
+        <span id="tag-state">Ready</span>
+      </div>
+      <div class="rule-panel">
+        <strong>How to win:</strong> press start, then click the real red target 12 times before the 25 second clock reaches zero. Avoid the faded decoys.
+      </div>
+      <div id="tag-arena" class="tag-arena" aria-label="Tag play area">
+        <span class="arena-label top-left">Fast zone</span>
+        <span class="arena-label bottom-right">Tag target</span>
+        <button type="button" id="tag-target" aria-label="Tag the player"></button>
+      </div>
+      <div class="controls">
+        <button type="button" id="tag-start">Start</button>
+        <button type="button" id="tag-reset">Reset</button>
+      </div>
+    </section>
+
+    <section id="dinosaur-jump" class="screen game-screen" aria-labelledby="dino-title">
+      <div class="game-header">
+        <div>
+          <p class="eyebrow">Runner game</p>
+          <h1 id="dino-title">Dinosaur Jump</h1>
+        </div>
+        <button type="button" class="ghost" data-screen-link="home">Home</button>
+      </div>
+      <div class="hud">
+        <span>Score <strong id="dino-score">0</strong>/25</span>
+        <span>Jumps <strong id="dino-jumps">0</strong></span>
+        <span id="dino-state">Ready</span>
+      </div>
+      <div class="rule-panel">
+        <strong>How to win:</strong> clear 25 hazards. Jump over cactuses, and time your jump carefully when flying hazards appear.
+      </div>
+      <canvas id="dino-canvas" width="760" height="360" aria-label="Dinosaur Jump play area"></canvas>
+      <div class="controls">
+        <button type="button" id="dino-start">Start</button>
+        <button type="button" id="dino-jump">Jump</button>
+        <button type="button" id="dino-reset">Reset</button>
+      </div>
+    </section>
+
+    <section id="snake" class="screen game-screen" aria-labelledby="snake-title">
+      <div class="game-header">
+        <div>
+          <p class="eyebrow">Grid classic</p>
+          <h1 id="snake-title">Snake</h1>
+        </div>
+        <button type="button" class="ghost" data-screen-link="home">Home</button>
+      </div>
+      <div class="hud">
+        <span>Apples <strong id="snake-score">0</strong>/20</span>
+        <span>Length <strong id="snake-length">3</strong></span>
+        <span id="snake-state">Ready</span>
+      </div>
+      <div class="rule-panel">
+        <strong>How to win:</strong> eat 20 apples without hitting the wall or your own body. The snake speeds up as it grows.
+      </div>
+      <canvas id="snake-canvas" width="560" height="560" aria-label="Snake play area"></canvas>
+      <div class="controls">
+        <button type="button" id="snake-start">Start</button>
+        <button type="button" id="snake-reset">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
